@@ -1,106 +1,56 @@
-# Sharad Sharma — Portfolio
-
-A production-ready personal portfolio built for Sharad Sharma, a web developer and CS (AI & ML) student.
-
-**Concept:** the whole site is framed as a code editor. The nav bar is a tab strip (`about.tsx`, `skills.json`, `projects.tsx`, `journey.yml`, `contact.ts`), each section opens like a file, and copy is written in real syntax-highlighted snippets rather than generic hero text. It's a design language pulled directly from the subject — a developer's actual workspace — instead of a generic template.
-
-## Tech stack
-
-- **Next.js 14** (App Router) + **TypeScript**
-- **Tailwind CSS** — custom design tokens (see `tailwind.config.ts`)
-- **Framer Motion** — scroll reveals, hover/tap micro-interactions, accordion transitions
-- **lucide-react** — icon set
-- Frontend-only. No database, no server required. The contact form opens a pre-filled `mailto:` message — zero backend, zero API keys needed.
-
-## Project structure
-
-```
+Sharad Sharma — Portfolio
+I built this as my personal portfolio site. I'm a web developer and CS student focused on AI/ML, and I wanted a portfolio that actually felt like me instead of another templated "hero section, about me, projects grid" layout you see everywhere.
+So the whole thing is designed to look and feel like a code editor. The nav bar isn't really a nav bar — it's a tab strip, the same way you'd see open files in VS Code: about.tsx, skills.json, projects.tsx, journey.yml, contact.ts. Each section opens like you're switching tabs in an editor, and even the actual content is written as syntax-highlighted code snippets instead of generic marketing copy. It felt like the most honest way to represent myself — my portfolio literally looks like my workspace.
+What it's built with
+I went with Next.js 14 using the App Router, and TypeScript throughout. Styling is all Tailwind, but I set up my own design tokens instead of relying on default theme colors — I wanted the palette to feel deliberate. Animations are handled with Framer Motion, mostly scroll reveals and small hover/tap interactions that make the site feel alive without being distracting. Icons come from lucide-react.
+There's no backend at all, on purpose. The contact form just opens the visitor's email client with a pre-filled message via mailto:. No database, no API routes, no environment variables to manage. I wanted this to be something I could redeploy anywhere in seconds without worrying about server config.
+How I structured everything
 app/
-  layout.tsx          Root layout, SEO/OG metadata, font loading
-  page.tsx            Assembles all sections
-  globals.css         Design tokens & base styles
-  sitemap.ts           Dynamic sitemap.xml
-  robots.ts            Dynamic robots.txt
-  opengraph-image.tsx  Dynamically generated OG share image
+  layout.tsx          Root layout, metadata, fonts
+  page.tsx            Where all the sections come together
+  globals.css         Design tokens and base styles
+  sitemap.ts          Generates sitemap.xml
+  robots.ts           Generates robots.txt
+  opengraph-image.tsx Auto-generates the OG image for link previews
 components/
-  EditorTabs.tsx       Sticky nav styled as editor tabs (scrollspy + mobile menu)
-  ProjectCard.tsx       Expandable project card
+  EditorTabs.tsx      The sticky tab-style nav (handles scrollspy + mobile menu)
+  ProjectCard.tsx     Expandable cards for each project
   Footer.tsx
-  sections/            One component per page section
-  ui/                   Reusable primitives (Reveal, Tag, CommentHeader, icons)
-data/                  All content lives here — edit these files to update the site
-  profile.ts           Name, bio, contact info, socials, stats
-  skills.ts            Skill groups
-  projects.ts          Project details
-  journey.ts           Education timeline
+  sections/           One component per section of the page
+  ui/                 Small reusable pieces — reveal animations, tags, icons
+data/                 This is where all my actual content lives
+  profile.ts          My bio, contact info, socials, stats
+  skills.ts           Skills, grouped by category
+  projects.ts         Details for each project
+  journey.ts          Education timeline
 public/
-  resume.pdf           Downloadable resume
-  images/profile.jpeg  Profile photo
+  resume.pdf
+  images/profile.jpeg
   favicon.svg
-```
-
-## Editing content
-
-You almost never need to touch component code to update the site — everything lives in `data/`:
-
-- **Personal info, bio, socials** → `data/profile.ts`
-- **Skills** → `data/skills.ts`
-- **Projects** → `data/projects.ts` (add a new object to the array to add a project)
-- **Education / timeline** → `data/journey.ts`
-- **Certifications & Achievements** → currently an intentional empty state in `components/sections/Credentials.tsx` (look for `// TODO` comments) — replace with real entries once you have them, following the same card pattern used elsewhere.
-- **Resume** → replace `public/resume.pdf` with an updated file (keep the same filename, or update the reference in `components/EditorTabs.tsx` and `data/profile.ts`).
-
-## Running locally
-
-Requires Node.js 18.18+ (Node 20+ recommended).
-
-```bash
-npm install
+I deliberately kept all the real content separate from the components, so updating anything — swapping in a new project, tweaking my bio, updating my skills — never means touching component logic. I just edit the relevant file in data/.
+One thing I haven't filled in yet: the certifications/achievements section is intentionally left empty for now (there's a // TODO in Credentials.tsx). I'll drop real entries in there once I have certifications worth showing off.
+Running it yourself
+You'll need Node 18.18 or newer (I'd recommend 20+).
+bashnpm install
 npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-To test the production build locally:
-
-```bash
-npm run build
+Then just open localhost:3000.
+If you want to see how the production build behaves:
+bashnpm run build
 npm run start
-```
+How I deployed it
+I went with Vercel, mostly because it's built by the same people behind Next.js and the whole thing auto-detects with zero config — push to GitHub, import the repo, hit deploy, and you have a live URL in about a minute. Adding a custom domain afterward is just a couple clicks in the project settings.
+Netlify works too, if that's more your thing — same idea, just set the build command to npm run build and let their Next.js runtime plugin handle the rest.
+Before I went live, I made sure to update the placeholder domain (https://sharadsharma.dev) across the layout, sitemap, and robots files to my actual domain.
+Things I cared about while building this
 
-## Deploying
+Making sure it actually works well on small phone screens, not just "responsive" in the loose sense
+A dark theme with colors I chose on purpose, not a default palette
+Respecting prefers-reduced-motion so animations don't run for people who've turned that off
+Visible keyboard focus states everywhere — I didn't want to strip those out for the sake of aesthetics
+Proper semantic HTML: one h1, a real heading hierarchy, labeled form inputs, ARIA where needed
+SEO basics: metadata, Open Graph and Twitter cards, a generated sitemap and robots.txt, and an auto-generated share image
+Images running through next/image for AVIF/WebP and responsive sizing
+Keeping it fully static — no backend, no keys, deployable anywhere
 
-### Vercel (recommended — built by the same team as Next.js)
-
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Framework preset auto-detects as **Next.js** — no config needed.
-4. Click **Deploy**. You'll get a live URL in about a minute.
-5. Optional: add a custom domain under **Project → Settings → Domains**.
-
-### Netlify
-
-1. Push to GitHub.
-2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project**.
-3. Build command: `npm run build`. Netlify's Next.js Runtime plugin handles the rest automatically.
-4. Deploy, then optionally attach a custom domain under **Site settings → Domain management**.
-
-### Before going live
-
-- Update `SITE_URL` in `app/layout.tsx` and the URLs in `app/sitemap.ts` / `app/robots.ts` from the placeholder `https://sharadsharma.dev` to your real domain (or Vercel-provided URL).
-- Swap in real project screenshots in `components/ProjectCard.tsx` if you'd rather use photos than the themed icon illustrations.
-
-## Performance & quality checklist
-
-- ✅ Mobile-first responsive layout, tested down to small phone widths
-- ✅ Dark theme with deliberate color tokens (no default template palette)
-- ✅ `prefers-reduced-motion` respected — animations disable automatically
-- ✅ Visible keyboard focus states throughout
-- ✅ Semantic HTML — one `<h1>`, five `<h2>` section headings, labeled form fields, ARIA attributes on interactive elements
-- ✅ SEO: metadata, Open Graph + Twitter cards, dynamic sitemap.xml & robots.txt, dynamically generated OG share image
-- ✅ Optimized images via `next/image` (AVIF/WebP, responsive sizes)
-- ✅ Zero backend — contact form works with no API keys or environment variables
-
-## Notes on the contact form
-
-The form validates client-side, then opens the visitor's email client with a pre-filled message via `mailto:`. This keeps the site fully static and deployable anywhere with zero configuration. If you'd later like true in-page submission (no email client popup), you can swap the `handleSubmit` function in `components/sections/Contact.tsx` for a service like [Resend](https://resend.com), [EmailJS](https://www.emailjs.com), or [Formspree](https://formspree.io) — each has a simple client-side or serverless-function integration.
+About the contact form
+It validates everything client-side, then opens the visitor's email app with a pre-filled message using mailto:. That was intentional — it keeps the site fully static and means I never had to think about hosting a backend just for a contact form. If I ever want real in-page submissions down the line, I'd swap out the handleSubmit function in Contact.tsx for something like Resend, EmailJS, or Formspree — all pretty quick integrations if I need them later.
